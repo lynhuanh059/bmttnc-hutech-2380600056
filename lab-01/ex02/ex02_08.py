@@ -6,4 +6,15 @@ def chia_het_cho_5(so_nhi_phan):
         return True
     else:
         return False
-chui_so_nhi_phan = input("Nhập chuỗi số nhị phân (phân tách bởi dấu phẩy): ")
+chuoi_so_nhi_phan = input("Nhập chuỗi số nhị phân (phân tách bởi dấu phẩy): ")
+
+# Tách chuỗi thành các số nhị phân và kiểm tra số chia hết cho 5
+so_nhi_phan_list = chuoi_so_nhi_phan.split(',')
+so_chia_het_cho_5 = [so for so in so_nhi_phan_list if chia_het_cho_5(so)]
+
+# In ra các số nhị phân chia hết cho 5
+if len(so_chia_het_cho_5) > 0:
+    ket_qua = ','.join(so_chia_het_cho_5)
+    print("Các số nhị phân chia hết cho 5 là:", ket_qua)
+else:
+    print("Không có số nhị phân nào chia hết cho 5 trong chuỗi đã nhập.")
